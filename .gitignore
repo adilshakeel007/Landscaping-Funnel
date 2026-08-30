@@ -1,0 +1,4 @@
+# Repo tracks the funnel page only — lead data and sequences stay local.
+*
+!.gitignore
+!index.html

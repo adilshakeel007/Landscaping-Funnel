@@ -1,0 +1,572 @@
+<!--
+QUICK EDITS:
+1. Replace YOUR-LINK with your Calendly URL.
+2. Change brand/business name where required.
+3. Update offer wording if necessary.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landscape Estimate Engine™ | Qualified Landscaping Estimates</title>
+  <meta name="description" content="Turn landscaping inquiries into qualified booked estimates with Meta ads, instant lead response, AI qualification, automated follow-up, and calendar booking.">
+  <meta name="theme-color" content="#123c2c">
+  <style>
+    :root {
+      --ink: #14201b;
+      --muted: #5b6862;
+      --green: #176b48;
+      --green-dark: #0f5035;
+      --green-soft: #eaf3ee;
+      --cream: #f7f8f4;
+      --white: #ffffff;
+      --line: #dce3dd;
+      --warm: #f1eee6;
+      --danger-soft: #f7efeb;
+      --danger: #7a3d2d;
+      --radius: 16px;
+      --shadow: 0 18px 50px rgba(19, 49, 36, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 4px;
+      background: var(--green);
+      z-index: 100;
+    }
+    a { color: inherit; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.1; letter-spacing: -.035em; }
+    h1 { margin-bottom: 24px; font-size: clamp(2.45rem, 7.5vw, 5rem); max-width: 970px; }
+    h2 { margin-bottom: 20px; font-size: clamp(2rem, 5vw, 3.55rem); }
+    h3 { margin-bottom: 10px; font-size: 1.22rem; }
+    p { color: var(--muted); }
+    ul { margin: 0; padding: 0; list-style: none; }
+
+    .container { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
+    .narrow { max-width: 780px; }
+    .section { padding: 80px 0; border-top: 1px solid var(--line); }
+    .section-white { background: var(--white); }
+    .section-dark { color: var(--white); background: #123c2c; border: 0; }
+    .section-dark p, .section-dark .eyebrow { color: #d7e5dd; }
+    .eyebrow {
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .subhead { margin-bottom: 36px; font-size: clamp(1.15rem, 2.4vw, 1.45rem); }
+    .accent { color: var(--green); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 248, 244, .94);
+      border-bottom: 1px solid rgba(220, 227, 221, .9);
+      backdrop-filter: blur(12px);
+    }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; letter-spacing: -.025em; }
+    .brand-mark { width: 13px; height: 22px; border-radius: 100% 0 100% 0; background: var(--green); transform: rotate(14deg); }
+    .nav-links { display: none; align-items: center; gap: 30px; }
+    .nav-links > a:not(.button) { color: #435049; font-size: .91rem; font-weight: 650; text-decoration: none; }
+    .nav-links > a:not(.button):hover { color: var(--green); }
+
+    .button {
+      display: inline-flex;
+      min-height: 54px;
+      padding: 14px 23px;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      background: var(--green);
+      border: 2px solid var(--green);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(23, 107, 72, .2);
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: center;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--green-dark); border-color: var(--green-dark); box-shadow: 0 14px 30px rgba(23, 107, 72, .27); }
+    .button:focus-visible, a:focus-visible { outline: 3px solid #e2b84d; outline-offset: 4px; }
+    .button-light { color: var(--green-dark); background: var(--white); border-color: var(--white); box-shadow: none; }
+    .button-light:hover { color: var(--white); background: transparent; border-color: var(--white); }
+    .nav .button { min-height: 44px; padding: 10px 17px; font-size: .88rem; }
+
+    .hero { padding: 68px 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; gap: 40px; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero .lead { max-width: 800px; margin-bottom: 28px; font-size: clamp(1.08rem, 2.3vw, 1.3rem); }
+    .contrast {
+      margin: 0 0 30px;
+      padding-left: 18px;
+      color: var(--ink);
+      border-left: 4px solid var(--green);
+      font-size: clamp(1.15rem, 3vw, 1.45rem);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .cta-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .trust-note { max-width: 520px; margin: 0; font-size: .88rem; }
+    .proof-line { margin: 28px 0 0; color: #45534c; font-size: .9rem; font-weight: 700; }
+    .hero-visual {
+      position: relative;
+      display: grid;
+      gap: 11px;
+      padding: 26px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-visual::before { content: "LEAD JOURNEY"; margin-bottom: 5px; color: var(--green); font-size: .7rem; font-weight: 800; letter-spacing: .14em; }
+    .journey-item { display: flex; align-items: center; gap: 12px; padding: 13px 14px; background: var(--cream); border-radius: 10px; font-weight: 750; }
+    .journey-num { display: grid; width: 26px; height: 26px; place-items: center; flex: 0 0 auto; color: var(--white); background: var(--green); border-radius: 50%; font-size: .75rem; }
+
+    .leak-flow { max-width: 770px; margin: 38px 0; display: grid; gap: 0; }
+    .leak-step { position: relative; padding: 13px 18px; background: var(--white); border: 1px solid var(--line); border-radius: 9px; font-weight: 700; }
+    .leak-step:not(:last-child) { margin-bottom: 27px; }
+    .leak-step:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; top: calc(100% + 2px); color: var(--green); font-weight: 900; transform: translateX(-50%); }
+    .punchline { margin: 28px 0; color: var(--ink); font-size: 1.35rem; font-weight: 850; line-height: 1.35; }
+    .check-list { display: grid; gap: 11px; }
+    .check-list li { position: relative; padding-left: 28px; color: #3d4b44; }
+    .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 900; }
+    .leak-list li::before { content: "×"; color: var(--danger); }
+    .closing-line { margin: 34px 0 0; padding: 22px; color: var(--ink); background: var(--warm); border-radius: 12px; font-size: 1.08rem; font-weight: 800; }
+
+    .process { margin: 42px 0 34px; display: grid; }
+    .process-step { position: relative; padding: 24px 0 25px 70px; border-bottom: 1px solid var(--line); }
+    .process-step:last-child { border-bottom: 0; }
+    .process-number { position: absolute; top: 22px; left: 0; display: grid; width: 48px; height: 48px; place-items: center; color: var(--green); background: var(--green-soft); border-radius: 12px; font-weight: 900; }
+    .process-step p { margin: 0; }
+    .mini-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .mini-list span { padding: 5px 9px; color: #315241; background: var(--green-soft); border-radius: 6px; font-size: .8rem; font-weight: 700; }
+    .system-callout { padding: 25px; color: var(--ink); background: var(--green-soft); border: 1px solid #cfe1d5; border-radius: var(--radius); font-size: 1.18rem; font-weight: 850; line-height: 1.4; }
+    .center-cta { margin-top: 30px; }
+
+    .comparison { margin-top: 38px; display: grid; gap: 18px; }
+    .compare-panel { padding: 27px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+    .compare-panel.featured { border: 2px solid var(--green); box-shadow: var(--shadow); }
+    .compare-label { margin-bottom: 22px; color: var(--muted); font-size: .72rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .featured .compare-label { color: var(--green); }
+    .compare-flow { display: grid; gap: 8px; margin: 22px 0 26px; }
+    .compare-flow li { position: relative; padding: 10px 12px; background: var(--cream); border-radius: 7px; font-weight: 750; text-align: center; }
+    .compare-flow li:not(:last-child)::after { content: "↓"; position: absolute; z-index: 1; top: calc(100% - 4px); left: 50%; color: var(--green); transform: translateX(-50%); }
+    .compare-panel .check-list { font-size: .93rem; }
+    .statement { max-width: 820px; margin-top: 44px; }
+    .statement h3 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+
+    .included-grid { margin-top: 36px; display: grid; gap: 0; border-top: 1px solid var(--line); }
+    .included-item { padding: 23px 0; border-bottom: 1px solid var(--line); }
+    .included-item h3 { position: relative; padding-left: 28px; }
+    .included-item h3::before { content: ""; position: absolute; top: .35em; left: 0; width: 11px; height: 11px; background: var(--green); border-radius: 3px; transform: rotate(45deg); }
+    .included-item p { margin: 0; }
+    .pipeline { margin-top: 12px; color: var(--green-dark); font-size: .88rem; font-weight: 800; }
+
+    .fit-grid { margin-top: 38px; display: grid; gap: 18px; }
+    .fit-panel { padding: 28px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+    .fit-panel.good { border-top: 5px solid var(--green); }
+    .fit-panel.bad { border-top: 5px solid #9a5a47; }
+    .fit-panel.bad .check-list li::before { content: "×"; color: var(--danger); }
+
+    .pricing-table {
+      max-width: 820px;
+      margin-top: 38px;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .pricing-row { display: grid; gap: 12px; padding: 25px; }
+    .pricing-row + .pricing-row { border-top: 1px solid var(--line); }
+    .pricing-name h3 { margin-bottom: 5px; }
+    .pricing-name p { margin: 0; font-size: .92rem; }
+    .price { color: var(--green-dark); font-size: clamp(1.7rem, 5vw, 2.35rem); font-weight: 900; letter-spacing: -.04em; }
+    .price small { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: 0; }
+    .pricing-note { max-width: 820px; margin: 18px 0 0; font-size: .88rem; }
+
+    .values { margin: 30px 0; display: flex; flex-wrap: wrap; gap: 11px; }
+    .value { padding: 13px 19px; color: var(--green-dark); background: var(--white); border: 1px solid var(--line); border-radius: 999px; font-size: clamp(1.12rem, 3vw, 1.4rem); font-weight: 900; }
+    .value:nth-child(2)::before, .value:nth-child(3)::before { content: "or "; color: var(--muted); font-size: .8rem; font-weight: 600; }
+    .economic-highlight { margin-top: 32px; padding: 27px; background: var(--green); border-radius: var(--radius); }
+    .economic-highlight h3, .economic-highlight p { color: var(--white); }
+    .economic-highlight h3 { font-size: clamp(1.4rem, 3.5vw, 2rem); }
+    .economic-highlight p { margin: 0; opacity: .88; }
+
+    .commitments { margin-top: 38px; display: grid; gap: 16px; }
+    .commitment { padding: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+    .commitment p { margin: 0; }
+    .ownership { margin-top: 28px; padding: 26px; background: var(--green-soft); border-radius: var(--radius); }
+    .ownership .check-list { grid-template-columns: repeat(2, 1fr); }
+    .hostage { margin: 22px 0 0; color: var(--green-dark); font-size: 1.35rem; font-weight: 900; }
+
+    .control-list { margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 9px; }
+    .control-list li { padding: 8px 12px; color: var(--white); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 7px; font-weight: 750; }
+    .promise-final { margin: 28px 0 0; color: var(--white) !important; font-size: 1.17rem; font-weight: 850; }
+
+    .final-card { padding: 34px 24px; color: var(--white); background: var(--green-dark); border-radius: 22px; box-shadow: var(--shadow); }
+    .final-card h2 { max-width: 800px; }
+    .final-card p { color: #d8e6df; }
+    .final-grid { display: grid; gap: 32px; }
+    .call-list li { color: #e6efe9; }
+    .call-list li::before { color: #83d1aa; }
+    .decision { margin: 28px 0; }
+    .decision p { margin: 4px 0; color: var(--white); font-size: 1.1rem; font-weight: 850; }
+    .final-action { align-self: end; }
+    .final-action .button { width: 100%; }
+    .final-action small { display: block; margin-top: 12px; color: #bdd2c7; text-align: center; }
+    footer { padding: 34px 0 96px; color: var(--muted); font-size: .82rem; text-align: center; }
+
+    .mobile-cta { position: fixed; right: 0; bottom: 0; left: 0; z-index: 45; padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid var(--line); }
+    .mobile-cta .button { width: 100%; min-height: 48px; }
+
+    @media (min-width: 720px) {
+      .section { padding: 110px 0; }
+      .hero { padding: 94px 0 100px; }
+      .nav-links { display: flex; }
+      .hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(280px, .75fr); align-items: center; gap: 64px; }
+      .hero .button, .center-cta .button { min-width: 260px; }
+      .process { grid-template-columns: repeat(5, 1fr); gap: 0; }
+      .process-step { min-width: 0; padding: 74px 18px 10px; border: 0; border-right: 1px solid var(--line); }
+      .process-step:last-child { border-right: 0; }
+      .process-number { top: 8px; left: 18px; }
+      .process-step h3 { font-size: 1.05rem; }
+      .process-step p { font-size: .88rem; }
+      .comparison, .fit-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-row { grid-template-columns: 1fr auto; align-items: center; padding: 28px 32px; }
+      .included-grid { grid-template-columns: repeat(2, 1fr); column-gap: 48px; }
+      .commitments { grid-template-columns: repeat(3, 1fr); }
+      .final-card { padding: 56px; }
+      .final-grid { grid-template-columns: 1.45fr .75fr; }
+      .mobile-cta { display: none; }
+      footer { padding-bottom: 34px; }
+    }
+
+    @media (max-width: 719px) {
+      .desktop-cta { display: none; }
+      .brand { font-size: .9rem; }
+      .hero .button, .center-cta .button { width: 100%; }
+      .hero-visual { padding: 20px; }
+      .section { padding: 72px 0; }
+      .ownership .check-list { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Landscape Estimate Engine home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Landscape Estimate Engine™</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#included">What's Included</a>
+        <a href="#fit">Who It's For</a>
+      </nav>
+      <a class="button desktop-cta" href="https://calendly.com/adilshakeel293/30min">Book My Free Strategy Call</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">For landscaping &amp; lawn care companies</p>
+          <h1>Turn More Inquiries Into <span class="accent">Qualified Booked Estimates</span></h1>
+          <p class="lead">We help growing landscaping and lawn care companies book more qualified estimates with Meta ads, instant lead response, AI qualification, automated follow-up, and calendar booking — so good prospects do not disappear before someone replies.</p>
+          <p class="contrast">You estimate the job.<br>You close it.<br>The system handles what happens before that.</p>
+          <div class="cta-wrap">
+            <a class="button" href="https://calendly.com/adilshakeel293/30min">Book My Free Strategy Call</a>
+            <p class="trust-note">No pressure. We’ll first see whether the numbers make sense for your business.</p>
+          </div>
+          <p class="proof-line">A complete acquisition and response system — not just another source of leads.</p>
+        </div>
+        <aside class="hero-visual" aria-label="Lead journey overview">
+          <div class="journey-item"><span class="journey-num">1</span> Homeowner inquiry</div>
+          <div class="journey-item"><span class="journey-num">2</span> Response in under 60 seconds</div>
+          <div class="journey-item"><span class="journey-num">3</span> Lead qualified</div>
+          <div class="journey-item"><span class="journey-num">4</span> Estimate booked</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section section-white" id="problem">
+      <div class="container">
+        <div class="narrow">
+          <p class="eyebrow">The hidden leak</p>
+          <h2>You May Not Have a Lead Problem.</h2>
+          <p class="subhead"><strong>You may have a follow-up problem.</strong></p>
+          <p>Good inquiries arrive through forms, phones, messages, and inboxes. Too often, booking the estimate depends on someone noticing, replying quickly, asking the right questions, and remembering to follow up manually.</p>
+          <div class="leak-flow" aria-label="How a slow response loses an estimate">
+            <div class="leak-step">Homeowner requests an estimate.</div>
+            <div class="leak-step">Your team is on a job.</div>
+            <div class="leak-step">Nobody responds for 2 hours.</div>
+            <div class="leak-step">The homeowner contacts 3 competitors.</div>
+            <div class="leak-step">One responds immediately.</div>
+            <div class="leak-step">They get the estimate.</div>
+          </div>
+          <p class="punchline">You paid for the opportunity.<br>Someone else won it.</p>
+          <ul class="check-list leak-list" aria-label="Common lead leaks">
+            <li>Missed calls</li>
+            <li>Slow responses</li>
+            <li>No second follow-up</li>
+            <li>Unqualified estimate requests</li>
+            <li>Old leads forgotten in inboxes or spreadsheets</li>
+          </ul>
+          <p class="closing-line">Buying more leads doesn’t fix a broken follow-up process. It just gives the process more leads to lose.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEM -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <p class="eyebrow">The mechanism</p>
+        <h2>The Landscape Estimate Engine™</h2>
+        <p class="subhead"><strong>From click → conversation → qualified estimate.</strong></p>
+        <div class="process">
+          <article class="process-step">
+            <span class="process-number">1</span>
+            <h3>Generate Demand</h3>
+            <p>Meta ads attract homeowners looking for the services and locations you want to grow.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-number">2</span>
+            <h3>Respond Immediately</h3>
+            <p>Every eligible new inquiry receives an automated response in under 60 seconds.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-number">3</span>
+            <h3>Qualify the Lead</h3>
+            <p>AI qualification asks the right questions and filters each opportunity using your agreed criteria.</p>
+            <div class="mini-list" aria-label="Qualification details"><span>Service</span><span>Location</span><span>Timeline</span><span>Scope</span><span>Eligibility</span></div>
+          </article>
+          <article class="process-step">
+            <span class="process-number">4</span>
+            <h3>Follow Up Automatically</h3>
+            <p>Prospects who don’t respond immediately enter structured SMS and email follow-up.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-number">5</span>
+            <h3>Book the Estimate</h3>
+            <p>The right prospects are routed to an available estimate slot on your calendar.</p>
+          </article>
+        </div>
+        <div class="system-callout">This is not just lead generation.<br>Most agencies stop after Step 1. We build what happens after the click.</div>
+        <div class="center-cta"><a class="button" href="https://calendly.com/adilshakeel293/30min">Book My Free Strategy Call</a></div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="section section-white" id="comparison">
+      <div class="container">
+        <p class="eyebrow">The difference</p>
+        <h2>A Lead Is Not the Deliverable</h2>
+        <div class="comparison">
+          <article class="compare-panel">
+            <p class="compare-label">Typical marketing agency</p>
+            <h3>They deliver a name and a phone number.</h3>
+            <ol class="compare-flow">
+              <li>Ad</li><li>Form submitted</li><li>Lead emailed to you</li><li>“Good luck.”</li>
+            </ol>
+            <ul class="check-list leak-list">
+              <li>Your team calls</li><li>Your team texts</li><li>Your team follows up</li><li>Your team qualifies</li><li>Your team remembers</li><li>Your team tracks everything</li>
+            </ul>
+          </article>
+          <article class="compare-panel featured">
+            <p class="compare-label">Landscape Estimate Engine™</p>
+            <h3>We build the path to the estimate.</h3>
+            <ol class="compare-flow">
+              <li>Ad</li><li>Lead captured</li><li>Instant response</li><li>Qualification</li><li>Automated follow-up</li><li>Estimate booking</li><li>CRM tracking</li>
+            </ol>
+          </article>
+        </div>
+        <div class="statement">
+          <h3>Our job isn’t finished when someone submits a form.</h3>
+          <p><strong>Our job is to build the infrastructure that moves serious prospects toward an estimate.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INCLUDED -->
+    <section class="section" id="included">
+      <div class="container">
+        <p class="eyebrow">What's included</p>
+        <h2>One System. Everything Before the Estimate.</h2>
+        <div class="included-grid">
+          <article class="included-item"><h3>Meta Ads</h3><p>Campaigns built around your priority services, project types, and service area.</p></article>
+          <article class="included-item"><h3>Landing Pages &amp; Lead Capture</h3><p>Simple conversion-focused forms and pages.</p></article>
+          <article class="included-item"><h3>Instant Lead Response</h3><p>Every eligible new inquiry enters a response workflow in under 60 seconds.</p></article>
+          <article class="included-item"><h3>AI Lead Qualification</h3><p>Filter prospects by service area, project type, timeline, scope, and the criteria agreed with your business.</p></article>
+          <article class="included-item"><h3>Automated Follow-Up</h3><p>SMS and email follow-up for prospects who aren’t ready immediately.</p></article>
+          <article class="included-item"><h3>Estimate Booking</h3><p>Qualified prospects move toward available calendar slots.</p></article>
+          <article class="included-item"><h3>Missed Lead Recovery</h3><p>Re-engage old inquiries that previously disappeared.</p></article>
+          <article class="included-item"><h3>CRM Pipeline</h3><p>Every form, message, and customer conversation gets a clear place and next step.</p><p class="pipeline">New Lead → Contacted → Qualified → Estimate Booked → Completed → Won/Lost → Nurture</p></article>
+          <article class="included-item"><h3>Reporting &amp; Optimization</h3><p>Track leads, conversations, appointments, and pipeline performance.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIT -->
+    <section class="section section-white" id="fit">
+      <div class="container">
+        <p class="eyebrow">Clear qualification</p>
+        <h2>This Is Built for Established Landscaping Companies</h2>
+        <div class="fit-grid">
+          <article class="fit-panel good">
+            <h3>Strong Fit</h3>
+            <ul class="check-list">
+              <li>Landscaping or lawn care company</li><li>Operating in the US or Canada</li><li>Proven ability to deliver good work</li><li>Wants more consistent project opportunities</li><li>Has crews or capacity to grow</li><li>Sells profitable services</li><li>Can invest approximately $2,000+/month into advertising when scaling</li><li>Understands that marketing requires testing and optimization</li>
+            </ul>
+          </article>
+          <article class="fit-panel bad">
+            <h3>Not a Fit</h3>
+            <ul class="check-list">
+              <li>Brand-new company with no delivery capacity</li><li>Looking for $10 leads</li><li>No money available for advertising</li><li>Unable to answer or attend booked estimates</li><li>Looking for overnight results</li><li>Wants guaranteed closed revenue</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <p class="eyebrow">Simple, performance-based pricing</p>
+        <h2>Invest in Booked Opportunities, Not Just Leads</h2>
+        <p class="subhead narrow">A straightforward setup fee gets the system built. After that, you pay only for qualified booked estimates that meet the criteria agreed before launch.</p>
+        <div class="pricing-table" role="table" aria-label="Service pricing">
+          <div class="pricing-row" role="row">
+            <div class="pricing-name" role="cell">
+              <h3>System Setup</h3>
+              <p>One-time fee to build and configure your acquisition and follow-up system.</p>
+            </div>
+            <div class="price" role="cell">$500 <small>one time</small></div>
+          </div>
+          <div class="pricing-row" role="row">
+            <div class="pricing-name" role="cell">
+              <h3>Qualified Booked Estimate</h3>
+              <p>Performance-based fee for each qualified estimate booked through the system.</p>
+            </div>
+            <div class="price" role="cell">$100 <small>per qualified booked estimate</small></div>
+          </div>
+        </div>
+        <p class="pricing-note"><strong>No performance fee for no-shows, spam, duplicates, or unqualified leads.</strong> Advertising spend is separate and paid through your own ad account.</p>
+      </div>
+    </section>
+
+    <!-- VALUE -->
+    <section class="section" id="value">
+      <div class="container">
+        <div class="narrow">
+          <p class="eyebrow">The economics</p>
+          <h2>What Is One Missed Job Worth?</h2>
+          <p>Suppose one landscaping project is worth:</p>
+          <div class="values" aria-label="Example project values"><span class="value">$5,000</span><span class="value">$10,000</span><span class="value">$20,000+</span></div>
+          <p>Now imagine losing that opportunity because nobody replied quickly, nobody followed up, the inquiry was forgotten, or the prospect chose the company that responded first.</p>
+          <div class="economic-highlight">
+            <h3>You don’t need hundreds of lost leads for the leak to become expensive.</h3>
+            <p><strong>A handful of missed projects can cost more than fixing the acquisition system itself.</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDING CLIENT GUARANTEE -->
+    <section class="section section-white" id="risk">
+      <div class="container">
+        <p class="eyebrow">Founding client guarantee</p>
+        <h2>A Clear Launch and Performance Commitment</h2>
+        <p class="subhead narrow">We launch your system within 14 days, reply to every eligible new inquiry in under 60 seconds, and continue managing your Meta ads for free until we hit the agreed qualified booked-estimate target.</p>
+        <div class="commitments">
+          <article class="commitment"><h3>Launch Within 14 Days</h3><p>Once we receive the required access, approvals, and business information, we build and launch the agreed system within 14 days.</p></article>
+          <article class="commitment"><h3>Under-60-Second Response</h3><p>Every eligible new inquiry is routed into a workflow designed to reply in under 60 seconds.</p></article>
+          <article class="commitment"><h3>Management Until Target</h3><p>We continue managing your Meta ads for free until the agreed qualified booked-estimate target is reached.</p></article>
+        </div>
+        <div class="ownership">
+          <h3>You Own the System and Its Data</h3>
+          <ul class="check-list"><li>Meta ad account</li><li>Lead data</li><li>CRM</li><li>Automations</li><li>Customer conversations</li><li>Tracking data</li></ul>
+          <p class="hostage">Your pipeline stays connected to your business.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUARANTEE BOUNDARIES -->
+    <section class="section section-dark" id="promises">
+      <div class="container narrow">
+        <p class="eyebrow">Straight talk</p>
+        <h2>A Real Guarantee, With Clear Boundaries.</h2>
+        <p>Our founding-client guarantee covers launch timing, response infrastructure, and continued Meta ads management until the agreed qualified booked-estimate target is reached.</p>
+        <p>We won’t promise every lead becomes a customer or guarantee revenue we don’t control.</p>
+        <p>Your market, pricing, reputation, sales process, competition, seasonality, and closing ability all matter.</p>
+        <p>What we can control is the infrastructure:</p>
+        <ul class="control-list"><li>Campaigns</li><li>Response speed</li><li>Follow-up</li><li>Qualification</li><li>Pipeline organization</li><li>Tracking</li><li>Optimization</li></ul>
+        <p class="promise-final">You handle the estimate and close. We build the system that tracks, filters, follows up with, and books more qualified opportunities.</p>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section" id="book">
+      <div class="container">
+        <div class="final-card">
+          <p class="eyebrow">Landscape Estimate Strategy Call</p>
+          <h2>See Where Your Current Lead Process Is Leaking</h2>
+          <div class="final-grid">
+            <div>
+              <p>On the Landscape Estimate Strategy Call, we’ll look at:</p>
+              <ul class="check-list call-list">
+                <li>Where your leads currently come from</li><li>How quickly they’re contacted</li><li>What happens when they don’t answer</li><li>Which services make sense to scale</li><li>How qualified estimate opportunities could move into your calendar</li><li>Whether the economics make sense for your business</li>
+              </ul>
+              <div class="decision"><p>If it doesn’t make sense, we’ll tell you.</p><p>If it does, we’ll show you what we would build.</p></div>
+            </div>
+            <div class="final-action">
+              <a class="button button-light" href="https://calendly.com/adilshakeel293/30min">Book My Free Strategy Call</a>
+              <small>No pressure. Just a practical look at your current process.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Landscape Estimate Engine™</div>
+  </footer>
+
+  <div class="mobile-cta">
+    <a class="button" href="https://calendly.com/adilshakeel293/30min">Book Strategy Call</a>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
